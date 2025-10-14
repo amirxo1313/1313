@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  behimelo-bot:
+    build: .
+    container_name: behimelo-bot
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=7499539828:AAHECNzHd_XPHPXzjD2g24F6glL__gkLXWk
+      - RADIOJAVAN_ACCESS_KEY=720466:3bb9f3a71ee015a604dd23af3f92c426
+    volumes:
+      - ./data:/app/data
+    networks:
+      - behimelo-network
+
+networks:
+  behimelo-network:
+    driver: bridge
