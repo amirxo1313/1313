@@ -1,0 +1,16 @@
+[Unit]
+Description=Behimelo Telegram Music Bot
+After=network.target
+
+[Service]
+Type=simple
+User=behimelo
+WorkingDirectory=/opt/behimelo-bot
+Environment=TELEGRAM_BOT_TOKEN=7499539828:AAHECNzHd_XPHPXzjD2g24F6glL__gkLXWk
+Environment=RADIOJAVAN_ACCESS_KEY=720466:3bb9f3a71ee015a604dd23af3f92c426
+ExecStart=/usr/bin/python3 /opt/behimelo-bot/bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
