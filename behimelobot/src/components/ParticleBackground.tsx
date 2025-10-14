@@ -15,7 +15,7 @@ interface Particle {
 const ParticleBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -29,10 +29,10 @@ const ParticleBackground: React.FC = () => {
       canvas.height = window.innerHeight;
     };
 
-    const createParticle = (id: number): Particle => ({
+    const createParticle = (id: number, canvasWidth: number, canvasHeight: number): Particle => ({
       id,
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
+      x: Math.random() * canvasWidth,
+      y: Math.random() * canvasHeight,
       size: Math.random() * 3 + 1,
       speedX: (Math.random() - 0.5) * 0.5,
       speedY: (Math.random() - 0.5) * 0.5,
@@ -45,7 +45,7 @@ const ParticleBackground: React.FC = () => {
       const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
       
       for (let i = 0; i < particleCount; i++) {
-        particlesRef.current.push(createParticle(i));
+        particlesRef.current.push(createParticle(i, canvas.width, canvas.height));
       }
     };
 

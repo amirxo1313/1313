@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Play, 
-  Pause, 
   Download, 
   Heart, 
   MoreVertical, 
@@ -16,7 +15,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { radioJavanAPI } from '../lib/api';
-import { MediaDetails } from '../lib/api';
+import type { MediaDetails } from '../lib/api';
 import toast from 'react-hot-toast';
 
 const SearchResults: React.FC = () => {
@@ -34,7 +33,6 @@ const SearchResults: React.FC = () => {
     setHasMore,
     setSelectedType,
     setViewMode,
-    addToQueue,
     addToFavorites,
     isFavorite,
     startDownload,
@@ -289,7 +287,20 @@ const SearchResults: React.FC = () => {
                               )}
                             </button>
                             <button
-                              onClick={() => addToFavorites(item)}
+                              onClick={() => {
+                                // Convert SearchResult to MediaDetails for favorites
+                                const mediaDetails: MediaDetails = {
+                                  id: item.id,
+                                  title: item.title,
+                                  artist: item.artist,
+                                  duration: item.duration || 0,
+                                  thumbnail: item.thumbnail || '',
+                                  url: item.url || '',
+                                  downloadUrl: item.downloadUrl || '',
+                                  type: item.type
+                                };
+                                addToFavorites(mediaDetails);
+                              }}
                               className={`p-2 rounded-lg transition-colors duration-200 ${
                                 isFavorite(item.id)
                                   ? 'text-red-500 bg-red-500/20'
@@ -375,7 +386,20 @@ const SearchResults: React.FC = () => {
                             )}
                           </button>
                           <button
-                            onClick={() => addToFavorites(item)}
+                            onClick={() => {
+                              // Convert SearchResult to MediaDetails for favorites
+                              const mediaDetails: MediaDetails = {
+                                id: item.id,
+                                title: item.title,
+                                artist: item.artist,
+                                duration: item.duration || 0,
+                                thumbnail: item.thumbnail || '',
+                                url: item.url || '',
+                                downloadUrl: item.downloadUrl || '',
+                                type: item.type
+                              };
+                              addToFavorites(mediaDetails);
+                            }}
                             className={`p-2 rounded-lg transition-colors duration-200 ${
                               isFavorite(item.id)
                                 ? 'text-red-500 bg-red-500/20'

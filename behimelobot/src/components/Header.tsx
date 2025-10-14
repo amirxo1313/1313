@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Menu, X, Music, Video, Mic, Download } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { radioJavanAPI } from '../lib/api';
@@ -12,14 +12,11 @@ const Header: React.FC = () => {
     setResults,
     setLoading,
     setSearchOpen,
-    isSearchOpen,
     setDownloadManagerOpen,
     setSidebarOpen,
     sidebarOpen
   } = useStore();
 
-  const [searchSuggestions, setSearchSuggestions] = useState<string[]>([]);
-  const [showSuggestions, setShowSuggestions] = useState(false);
 
   // Debounced search
   useEffect(() => {
@@ -46,7 +43,6 @@ const Header: React.FC = () => {
 
   const handleSearch = async (searchQuery: string) => {
     setQuery(searchQuery);
-    setShowSuggestions(false);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -94,8 +90,6 @@ const Header: React.FC = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyPress={handleKeyPress}
-                onFocus={() => setShowSuggestions(true)}
-                onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
                 placeholder="جستجوی آهنگ، ویدیو، پادکست..."
                 className="w-full pl-10 pr-4 py-3 bg-bg-card border border-border-color rounded-xl 
                          text-text-primary placeholder-gray-400 focus:outline-none focus:ring-2 
@@ -103,29 +97,6 @@ const Header: React.FC = () => {
                          backdrop-blur-sm"
               />
               
-              {/* Search Suggestions */}
-              <AnimatePresence>
-                {showSuggestions && searchSuggestions.length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="absolute top-full left-0 right-0 mt-2 bg-bg-card border border-border-color 
-                             rounded-xl shadow-xl backdrop-blur-sm z-50"
-                  >
-                    {searchSuggestions.map((suggestion, index) => (
-                      <button
-                        key={index}
-                        onClick={() => handleSearch(suggestion)}
-                        className="w-full px-4 py-3 text-left text-text-primary hover:bg-purple-primary/10 
-                                 transition-colors duration-200 first:rounded-t-xl last:rounded-b-xl"
-                      >
-                        {suggestion}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </div>
           </div>
 

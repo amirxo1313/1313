@@ -13,10 +13,8 @@ import {
   Download,
   Heart,
   Maximize2,
-  Minimize2,
   X,
-  Queue,
-  Clock
+  List
 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import toast from 'react-hot-toast';
@@ -52,7 +50,6 @@ const MediaPlayer: React.FC = () => {
 
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [localCurrentTime, setLocalCurrentTime] = useState(0);
 
   // Update audio element when track changes
   useEffect(() => {
@@ -84,7 +81,6 @@ const MediaPlayer: React.FC = () => {
   const handleTimeUpdate = () => {
     if (audioRef.current && !isDragging) {
       setCurrentTime(audioRef.current.currentTime);
-      setLocalCurrentTime(audioRef.current.currentTime);
     }
   };
 
@@ -106,7 +102,6 @@ const MediaPlayer: React.FC = () => {
     if (audioRef.current) {
       audioRef.current.currentTime = newTime;
       setCurrentTime(newTime);
-      setLocalCurrentTime(newTime);
     }
   };
 
@@ -122,7 +117,7 @@ const MediaPlayer: React.FC = () => {
       const rect = e.currentTarget.getBoundingClientRect();
       const clickX = e.clientX - rect.left;
       const newTime = (clickX / rect.width) * duration;
-      setLocalCurrentTime(newTime);
+      handleSeek(newTime);
     }
   };
 
@@ -153,7 +148,6 @@ const MediaPlayer: React.FC = () => {
   if (!currentTrack) return null;
 
   const isDownloading = downloads[currentTrack.id]?.status === 'downloading';
-  const downloadProgress = downloads[currentTrack.id]?.progress || 0;
 
   return (
     <>
@@ -471,7 +465,7 @@ const MediaPlayer: React.FC = () => {
                     {/* Queue */}
                     <div className="space-y-3">
                       <div className="flex items-center space-x-2">
-                        <Queue className="w-5 h-5 text-purple-primary" />
+                        <List className="w-5 h-5 text-purple-primary" />
                         <h4 className="font-semibold text-text-primary">Queue</h4>
                         <span className="text-sm text-text-secondary">({queue.length})</span>
                       </div>

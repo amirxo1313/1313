@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { SearchResult, MediaDetails } from '../lib/api';
+import type { SearchResult, MediaDetails } from '../lib/api';
 
 export interface PlayerState {
   currentTrack: MediaDetails | null;
@@ -145,7 +145,7 @@ export const useStore = create<AppState>()(
       })),
       clearQueue: () => set({ queue: [], currentIndex: 0 }),
       nextTrack: () => set((state) => {
-        const { queue, currentIndex, isRepeating, isShuffled } = state;
+        const { queue, currentIndex, isRepeating } = state;
         if (queue.length === 0) return state;
         
         let nextIndex = currentIndex + 1;

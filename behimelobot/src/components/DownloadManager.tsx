@@ -7,9 +7,7 @@ import {
   Clock, 
   Trash2, 
   FolderOpen,
-  FileMusic,
-  FileVideo,
-  Mic
+  FileMusic
 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 
@@ -42,18 +40,6 @@ const DownloadManager: React.FC = () => {
     }
   };
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case 'music':
-        return <FileMusic className="w-4 h-4" />;
-      case 'video':
-        return <FileVideo className="w-4 h-4" />;
-      case 'podcast':
-        return <Mic className="w-4 h-4" />;
-      default:
-        return <FileMusic className="w-4 h-4" />;
-    }
-  };
 
   const downloadEntries = Object.entries(downloads);
   const completedDownloads = downloadEntries.filter(([_, download]) => download.status === 'completed');
