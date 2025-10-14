@@ -17,11 +17,14 @@ async def search_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Handle search queries"""
     query = update.message.text
     
+    # Get search type from context or default to 'song'
+    search_type = context.user_data.get('search_type', 'song')
+    
     # Show loading message
     loading_msg = await update.message.reply_text("🔍 در حال جستجو...")
     
     # Search using API
-    results = await rj_api.search(query, search_type='song', limit=10)
+    results = await rj_api.search(query, search_type=search_type, limit=10)
     
     if results and len(results) > 0:
         await loading_msg.delete()

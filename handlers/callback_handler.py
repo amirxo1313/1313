@@ -14,6 +14,10 @@ rj_api = RadioJavanAPI()
 async def callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Handle all callback queries"""
     query = update.callback_query
+    
+    if not query or not query.data:
+        return
+    
     await query.answer()
     
     data = query.data
@@ -63,12 +67,24 @@ async def callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         
         # Song action callbacks
         elif data.startswith('play_'):
-            song_id = data.split('_')[1]
-            await play_song(update, context, song_id)
+            parts = data.split('_')
+            if len(parts) == 3:  # play_quality_songid
+                quality = parts[1]
+                song_id = parts[2]
+                await play_with_quality(update, context, song_id, quality)
+            elif len(parts) == 2:  # play_songid
+                song_id = parts[1]
+                await play_song(update, context, song_id)
         
         elif data.startswith('download_'):
-            song_id = data.split('_')[1]
-            await download_song(update, context, song_id)
+            parts = data.split('_')
+            if len(parts) == 3:  # download_quality_songid
+                quality = parts[1]
+                song_id = parts[2]
+                await download_with_quality(update, context, song_id, quality)
+            elif len(parts) == 2:  # download_songid
+                song_id = parts[1]
+                await download_song(update, context, song_id)
         
         elif data.startswith('lyrics_'):
             song_id = data.split('_')[1]
@@ -77,19 +93,6 @@ async def callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         elif data.startswith('fav_'):
             song_id = data.split('_')[1]
             await toggle_favorite(update, context, song_id)
-        
-        # Quality selection callbacks
-        elif data.startswith('play_') and len(data.split('_')) == 3:
-            parts = data.split('_')
-            quality = parts[1]
-            song_id = parts[2]
-            await play_with_quality(update, context, song_id, quality)
-        
-        elif data.startswith('download_') and len(data.split('_')) == 3:
-            parts = data.split('_')
-            quality = parts[1]
-            song_id = parts[2]
-            await download_with_quality(update, context, song_id, quality)
         
         # Back to menu
         elif data == 'back_to_menu':
