@@ -1,73 +1,177 @@
-# React + TypeScript + Vite
+# Behimelobot - Radio Javan Media Player
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+یک اپلیکیشن وب مدرن و زیبا برای جستجو، پخش و دانلود موسیقی، ویدیو و پادکست از Radio Javan API.
 
-Currently, two official plugins are available:
+## ✨ ویژگی‌ها
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🎨 طراحی مدرن
+- **تم بنفش سایبرپانک**: پس‌زمینه مشکی با جلوه‌های بنفش و شیشه‌ای
+- **انیمیشن‌های نرم**: استفاده از Framer Motion برای انیمیشن‌های 60fps
+- **Glassmorphism**: کارت‌های شیشه‌ای با backdrop blur
+- **ذرات متحرک**: پس‌زمینه با ذرات بنفش شناور
+- **طراحی ریسپانسیو**: سازگار با تمام دستگاه‌ها
 
-## React Compiler
+### 🎵 قابلیت‌های پخش
+- **پلیر کامل**: پلیر مینی و کامل با کنترل‌های پیشرفته
+- **صفحه‌بندی**: مدیریت صف پخش
+- **حلقه و شافل**: کنترل‌های تکرار و تصادفی
+- **کنترل صدا**: کنترل حجم صدا و mute
+- **پیشرفت پخش**: نوار پیشرفت قابل کلیک
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🔍 جستجو و فیلتر
+- **جستجوی زنده**: جستجوی آنی با debounce
+- **فیلتر نوع**: جداگانه برای موسیقی، ویدیو و پادکست
+- **نمای شبکه/لیست**: تغییر نمای نتایج
+- **صفحه‌بندی**: بارگذاری بیشتر نتایج
 
-## Expanding the ESLint configuration
+### 💾 مدیریت دانلود
+- **دانلود همزمان**: دانلود چندین فایل
+- **نوار پیشرفت**: نمایش پیشرفت دانلود
+- **تاریخچه دانلود**: مدیریت فایل‌های دانلود شده
+- **وضعیت دانلود**: نمایش وضعیت هر دانلود
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### ❤️ کتابخانه شخصی
+- **علاقه‌مندی‌ها**: ذخیره آهنگ‌های مورد علاقه
+- **پلی‌لیست‌ها**: ایجاد و مدیریت پلی‌لیست‌ها
+- **تاریخچه پخش**: آهنگ‌های اخیراً پخش شده
+- **ذخیره محلی**: استفاده از localStorage و IndexedDB
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠️ تکنولوژی‌ها
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **React 18+** با TypeScript
+- **Vite** برای build و development
+- **Tailwind CSS** برای استایل‌دهی
+- **Framer Motion** برای انیمیشن‌ها
+- **Zustand** برای state management
+- **Axios** برای API calls
+- **Lucide React** برای آیکون‌ها
+- **React Hot Toast** برای نوتیفیکیشن‌ها
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 نصب و اجرا
+
+### پیش‌نیازها
+- Node.js 18+ 
+- npm یا yarn
+
+### نصب
+```bash
+# کلون کردن پروژه
+git clone <repository-url>
+cd behimelobot
+
+# نصب dependencies
+npm install
+
+# اجرای development server
+npm run dev
+
+# build برای production
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### دسترسی
+پس از اجرای `npm run dev`، اپلیکیشن در آدرس زیر در دسترس خواهد بود:
+- Local: http://localhost:5173
+- Network: http://[your-ip]:5173
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📱 استفاده
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### جستجو
+1. در نوار جستجو کلمه کلیدی مورد نظر را تایپ کنید
+2. نتایج به صورت زنده نمایش داده می‌شوند
+3. از فیلترهای نوع برای محدود کردن نتایج استفاده کنید
+
+### پخش موسیقی
+1. روی دکمه پخش کنار هر آهنگ کلیک کنید
+2. از کنترل‌های پایین صفحه استفاده کنید
+3. برای پلیر کامل روی دکمه maximize کلیک کنید
+
+### دانلود
+1. روی آیکون دانلود کنار هر آهنگ کلیک کنید
+2. پیشرفت دانلود در download manager نمایش داده می‌شود
+3. فایل‌های دانلود شده در تاریخچه ذخیره می‌شوند
+
+### مدیریت کتابخانه
+1. روی آیکون قلب برای اضافه کردن به علاقه‌مندی‌ها کلیک کنید
+2. از منوی download manager برای مدیریت دانلودها استفاده کنید
+3. پلی‌لیست‌ها به صورت خودکار ذخیره می‌شوند
+
+## 🎨 سفارشی‌سازی
+
+### تغییر تم
+تم‌های مختلف در فایل `src/index.css` تعریف شده‌اند:
+- `--bg-primary`: رنگ پس‌زمینه اصلی
+- `--purple-primary`: رنگ بنفش اصلی
+- `--text-primary`: رنگ متن اصلی
+
+### اضافه کردن انیمیشن
+انیمیشن‌های جدید در فایل `tailwind.config.js` تعریف می‌شوند:
+```javascript
+animation: {
+  'custom-animation': 'custom-animation 2s ease-in-out infinite',
+}
 ```
+
+## 🔧 تنظیمات API
+
+API configuration در فایل `src/lib/api.ts` قرار دارد:
+```typescript
+const API_CONFIG = {
+  baseURL: 'https://api.radiojavan.com/api2',
+  apiKey: 'YOUR_API_KEY',
+  headers: {
+    'x-api-key': 'YOUR_API_KEY',
+  }
+};
+```
+
+## 📦 ساختار پروژه
+
+```
+src/
+├── components/          # کامپوننت‌های React
+│   ├── Header.tsx      # هدر و نوار جستجو
+│   ├── Hero.tsx        # صفحه اصلی
+│   ├── SearchResults.tsx # نتایج جستجو
+│   ├── MediaPlayer.tsx # پلیر موسیقی
+│   ├── DownloadManager.tsx # مدیریت دانلود
+│   └── ParticleBackground.tsx # پس‌زمینه ذرات
+├── lib/
+│   └── api.ts          # API integration
+├── store/
+│   └── useStore.ts     # Zustand store
+├── App.tsx             # کامپوننت اصلی
+├── main.tsx           # نقطه ورود
+└── index.css          # استایل‌های کلی
+```
+
+## 🐛 عیب‌یابی
+
+### مشکلات رایج
+
+1. **خطای API**: بررسی کنید که API key صحیح باشد
+2. **مشکل پخش**: بررسی کنید که فایل‌های صوتی قابل دسترس باشند
+3. **مشکل دانلود**: بررسی کنید که CORS policy اجازه دانلود دهد
+
+### لاگ‌ها
+برای دیدن لاگ‌های مفصل، console browser را باز کنید.
+
+## 🤝 مشارکت
+
+برای مشارکت در پروژه:
+1. Fork کنید
+2. شاخه جدید ایجاد کنید
+3. تغییرات را commit کنید
+4. Pull request ارسال کنید
+
+## 📄 لایسنس
+
+این پروژه تحت لایسنس MIT منتشر شده است.
+
+## 👨‍💻 توسعه‌دهنده
+
+**amirxo** - ایجاد شده با ❤️
+
+---
+
+**نکته**: این پروژه برای اهداف آموزشی و شخصی ایجاد شده است. لطفاً از API key های معتبر استفاده کنید.

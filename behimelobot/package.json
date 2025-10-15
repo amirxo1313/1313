@@ -1,8 +1,11 @@
 {
   "name": "behimelobot",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "A modern web application for searching, streaming, and downloading music, videos, and podcasts from Radio Javan API",
+  "keywords": ["radio-javan", "music", "video", "podcast", "streaming", "download", "persian", "react", "typescript"],
+  "author": "amirxo",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
